@@ -26,11 +26,12 @@ export class BookService {
       throw new NotFoundException('author not found');
     }
 
+    const tagIds = [...new Set(dto.tagIds)];
     const tags = await this.tagRepo.findBy({
-      id: In(dto.tagIds),
+      id: In(tagIds),
     });
 
-    if (tags.length !== dto.tagIds.length) {
+    if (tags.length !== tagIds.length) {
       throw new NotFoundException('tag not found');
     }
 
@@ -45,10 +46,12 @@ export class BookService {
   }
 
   async findByTag(tagName: string) {
-    return this.bookRepo
+    const books = await this.bookRepo
       .createQueryBuilder('book')
       .innerJoinAndSelect('book.tags', 'tag')
       .where('tag.name = :n', { n: tagName })
       .getMany();
+
+    return books;
   }
 }

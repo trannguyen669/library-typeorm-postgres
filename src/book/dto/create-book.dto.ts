@@ -1,4 +1,12 @@
-import { ArrayNotEmpty, IsArray, IsInt, IsOptional, IsString, IsUUID } from 'class-validator';
+import {
+  ArrayNotEmpty,
+  ArrayUnique,
+  IsArray,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 
 export class CreateBookDto {
   @IsString()
@@ -9,6 +17,7 @@ export class CreateBookDto {
 
   @IsArray()
   @ArrayNotEmpty()
+  @ArrayUnique()
   @IsUUID('4', { each: true })
   tagIds: string[];
 
